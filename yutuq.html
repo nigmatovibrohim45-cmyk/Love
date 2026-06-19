@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yey! 🎉</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .success-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(234, 84, 85, 0.2);
+            max-width: 360px;
+            width: 100%;
+            animation: popIn 0.5s ease forwards;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 26px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-height: 150px;
+            border-radius: 16px;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: fly 1.5s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-card">
+        <h1>Man ham sani juda ham yaxshi ko'raman! 💖✨</h1>
+        <img src="https://img.magnific.com/free-vector/valentine-s-day-background-design_1142-563.jpg?semt=ais_hybrid&w=740&q=80%22%20alt=%22Happy%20Cat"
+            alt="Happy Cat">
+    </div>
+
+    <script>
+        // --- TELEGRAM BOT INTEGRATSIYASI ---
+        const BOT_TOKEN = '8947872238:AAFxVIxihfSm-XFDSjqcX-PMiLskZ8VUwuY';
+        const CHAT_ID = '8360197131'; // Bu yerga o'zingizning Telegram chat ID raqamingizni yozing (masalan: 12345678)
+        const TEXT_MESSAGE = "Qizingiz 'Yes' tugmasini bosdi! 💖✨";
+
+        function sendTelegramNotification() {
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: TEXT_MESSAGE
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Xabar muvaffaqiyatli yuborildi:", data);
+                })
+                .catch(error => {
+                    console.error("Xabar yuborishda xatolik:", error);
+                });
+        }
+
+        // Sahifa yuklanganda xabar yuborish funksiyasini chaqiramiz
+        sendTelegramNotification();
+
+
+        // --- SALUT EFFEKTI ---
+        function launchConfetti() {
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+
+            const colors = ['#ff4a7d', '#2ef0d7', '#ffda47', '#9b5de5', '#f15bb5', '#00bbf9'];
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 100 + Math.random() * 250;
+            const x = Math.cos(angle) * distance;
+            const y = Math.sin(angle) * distance;
+
+            confetti.style.setProperty('--x', `${x}px`);
+            confetti.style.setProperty('--y', `${y}px`);
+
+            confetti.style.left = '50%';
+            confetti.style.top = '40%';
+
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 1500);
+        }
+
+        launchConfetti();
+        setInterval(launchConfetti, 1500);
+    </script>
+</body>
+
+</html>
